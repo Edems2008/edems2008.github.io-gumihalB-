@@ -1,0 +1,735 @@
+/* ==========================
+   Alapok
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --deep-water: #0B3D3A;
+    --deeper: #062220;
+    --foam: #EAF6F3;
+    --gold: #FFC94D;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    /* Víz alatti háttér az egész oldal mögött (a kártyák közötti réseken,
+       a szegélyeken és a tető/alsó részen látszik, mivel a kártyák maguk
+       fehérek maradnak az olvashatóság miatt) */
+    background-color:#0b3d3a;
+    background-image:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.06), transparent 12%),
+        radial-gradient(circle at 68% 55%, rgba(255,255,255,.05), transparent 14%),
+        radial-gradient(circle at 40% 85%, rgba(255,255,255,.04), transparent 10%),
+        radial-gradient(ellipse at 20% -10%, rgba(255,201,77,.08), transparent 45%),
+        linear-gradient(180deg, #145a51 0%, #0b3d3a 40%, #062220 100%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    background-size:cover;
+    animation: causticDrift 18s ease-in-out infinite alternate;
+    /* NE legyen itt overflow:hidden, az blokkolná a görgetést! */
+}
+
+@keyframes causticDrift{
+    0%{ background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+    100%{ background-position: 4% 6%, -3% 5%, 2% -4%, 0% 0%, 0% 0%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    body{ animation:none; }
+}
+
+/* ==========================
+   Navigációs sáv (külön class, nem "header" elem szerint stílusozva,
+   így nem üti egymást a hero-val)
+========================== */
+
+.topbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#20b14b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    z-index:1000;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.pageButton1{
+    position:relative;
+    background:white;
+    color:#20b14b;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.pageButton1:hover{
+    background:#20b14b;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.pageButton{
+    position:relative;
+    background:white;
+    color:#20b14b;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.pageButton:hover{
+    background:#20b14b;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.cartButton{
+    position:relative;
+    background:white;
+    color:#20b14b;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.cartCount{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:red;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+}
+
+/* ==========================
+   Hal-tartály — RÖGZÍTETT RÉTEG, A TERMÉKEK FÖLÖTT
+   (egyik képernyőszéltől a másikig úsznak a halak, a teljes oldal fölött)
+========================== */
+
+.hero{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    z-index:50;         /* a termékek (z-index:1) FÖLÖTT, de a nav (1000) és a kosár (2000) ALATT */
+    overflow:hidden;
+    pointer-events:none; /* a halak ne blokkolják a kattintást a mögöttük lévő gombokon */
+    background: transparent;
+}
+
+.light-ray{
+    position:absolute; top:-10%; width:140px; height:130%;
+    background: linear-gradient(180deg, rgba(234,246,243,0.14), transparent 70%);
+    transform: rotate(10deg);
+    filter: blur(6px);
+    pointer-events:none;
+}
+.light-ray.r2{ left:22%; width:90px; transform:rotate(6deg); opacity:0.6; }
+.light-ray.r1{ left:8%; }
+.light-ray.r3{ left:65%; width:110px; transform:rotate(14deg); opacity:0.5; }
+
+.bubble{
+    position:absolute; bottom:-40px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.05) 70%);
+    opacity:0.55;
+    animation: rise linear infinite;
+}
+@keyframes rise{
+    0%{ transform: translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:0.6; }
+    90%{ opacity:0.4; }
+    100%{ transform: translateY(-105vh) translateX(20px); opacity:0; }
+}
+
+.swim-fish{ position:absolute; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
+@keyframes swimR{
+    0%{ transform: translateX(-15vw) translateY(0) scaleX(1); }
+    48%{ transform: translateX(105vw) translateY(-18px) scaleX(1); }
+    50%{ transform: translateX(108vw) translateY(-18px) scaleX(-1); }
+    98%{ transform: translateX(-11vw) translateY(10px) scaleX(-1); }
+    100%{ transform: translateX(-15vw) translateY(0) scaleX(1); }
+}
+
+.kelp{
+    position:absolute; bottom:-4px; width:22px; height:120px;
+    border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+    background: linear-gradient(180deg, #3d8f6e, #1f5b47);
+    transform-origin:bottom center;
+    animation: sway 5s ease-in-out infinite;
+    opacity:0.55;
+}
+@keyframes sway{
+    0%,100%{ transform: rotate(-6deg); }
+    50%{ transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .swim-fish, .bubble, .kelp{ animation: none !important; }
+}
+
+/* ==========================
+   Tartalom
+========================== */
+
+.container{
+    width:95%;
+    margin-top:110px;    /* hely a fix navnak (80px) + egy kis rés */
+    margin-left:auto;
+    margin-right:auto;
+    padding-bottom:60px;
+}
+
+/* ==========================
+   Nagy termékek
+========================== */
+
+.bigProducts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.bigCard{
+    position:relative;
+    z-index:1;
+    background:white;
+    border-radius:30px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.bigCard:hover{
+    transform:translateY(-8px);
+    z-index:60;    /* hoverre a hal-réteg (z:50) FÖLÉ emelkedik, csak ez a kártya */
+}
+
+.bigImage{
+    width:100%;
+    height:220px;
+    background:#eef6f3;
+    border-radius:20px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.bigImage svg{ width:70%; }
+
+/* ===== SZÍNVÁLASZTÓ ===== */
+.colors {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.color {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.color.red { background: red; }
+.color.blue { background: blue; }
+.color.green { background: green; }
+
+.color:hover {
+    border: 2px solid black;
+}
+
+.color.selected{
+    border: 2px solid #222;
+    box-shadow:0 0 0 2px white inset;
+}
+
+/* ===== MENNYISÉG ===== */
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.qty button {
+    width: 25px;
+    height: 25px;
+    border: none;
+    background: #222;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.qtyValue{
+    font-weight:bold;
+    min-width:16px;
+    text-align:center;
+    display:inline-block;
+}
+
+.bigTitle{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.price{
+    color:#20b14b;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.addButton{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    background:#20b14b;
+    color:white;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.addButton:hover{
+    background:#15913a;
+}
+
+/* ==========================
+   Elválasztó
+========================== */
+
+.divider{
+    width:100%;
+    height:8px;
+    background:#20b14b;
+    border-radius:50px;
+    margin:50px 0;
+}
+
+/* ==========================
+   Alsó rész
+========================== */
+
+.bottomSection{
+    display:flex;
+    gap:30px;
+    align-items:stretch;
+}
+
+/* ==========================
+   Kis termékek
+========================== */
+
+.smallProducts{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.smallCard{
+    position:relative;
+    z-index:1;
+    background:white;
+    border-radius:25px;
+    padding:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.smallCard:hover{
+    transform:scale(1.03);
+    z-index:60;    /* hoverre a hal-réteg (z:50) FÖLÉ emelkedik, csak ez a kártya */
+}
+
+.smallImage{
+    width:100%;
+    height:140px;
+    background:#eef6f3;
+    border-radius:15px;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.smallImage svg{ width:72%; }
+
+.smallTitle{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.smallPrice{
+    color:#20b14b;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ==========================
+   Csomag összeállító
+========================== */
+
+.builder{
+    width:340px;
+    background:white;
+    border-radius:25px;
+    padding:20px;
+    position:sticky;
+    top:100px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    display:flex;
+    flex-direction:column;
+}
+
+.builder h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.builderList{
+    flex:1;             /* kitölti a rendelkezésre álló helyet, hogy a panel leérjen a termékek aljáig */
+    max-height:none;
+    overflow:auto;
+}
+
+.builderEmpty{
+    color:#888;
+    text-align:center;
+    padding:10px 0;
+}
+
+.builderItem{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+
+.builderItem .removeItem{
+    background:none;
+    border:none;
+    color:#c0392b;
+    font-size:16px;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.builderTotal{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+    color:#20b14b;
+}
+
+.limitText{
+    margin-top:10px;
+    color:red;
+    font-weight:bold;
+}
+
+.finishButton{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    background:#20b14b;
+    color:white;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.finishButton:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+
+/* ==========================
+   Jobbról nyíló kosár
+========================== */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.4);
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:1999;
+}
+
+.overlay.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.cart{
+    position:fixed;
+    right:-420px;
+    top:0;
+    width:400px;
+    height:100vh;
+    background:white;
+    box-shadow:-10px 0 25px rgba(0,0,0,.2);
+    transition:.4s;
+    z-index:2000;
+    overflow:auto;
+    padding:20px;
+}
+
+.cart.active{
+    right:0;
+}
+
+.cartTitle{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.cartEmpty{
+    color:#888;
+    text-align:center;
+    padding:40px 0;
+}
+
+.cartItem{
+    border-bottom:1px solid #ddd;
+    padding:15px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.cartItem .removeItem{
+    background:none;
+    border:none;
+    color:#c0392b;
+    font-size:18px;
+    cursor:pointer;
+    align-self:flex-start;
+}
+
+.cartTotal{
+    margin-top:20px;
+    font-size:26px;
+    color:#20b14b;
+    font-weight:bold;
+}
+
+.checkout{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    background:#20b14b;
+    color:white;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+/* ==========================
+   Bejelentkezés / Regisztráció / Rendelés ablak
+========================== */
+
+.authModal{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(.95);
+    width:400px;
+    max-width:90vw;
+    max-height:85vh;
+    overflow:auto;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+    z-index:2001;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+}
+
+.authModal.active{
+    opacity:1;
+    pointer-events:auto;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.modalClose{
+    position:absolute;
+    top:15px;
+    right:20px;
+    background:none;
+    border:none;
+    font-size:26px;
+    cursor:pointer;
+    color:#888;
+}
+
+.authTabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.authTab{
+    flex:1;
+    padding:10px;
+    border:none;
+    background:#eef6f3;
+    color:#0B3D3A;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.authTab.active{
+    background:#20b14b;
+    color:white;
+}
+
+.authForm{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.authForm label{
+    font-size:14px;
+    font-weight:bold;
+    color:#333;
+    margin-top:8px;
+}
+
+.authForm input,
+.authForm select{
+    padding:10px 12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.radioRow{
+    display:flex;
+    gap:16px;
+    font-weight:normal;
+    font-size:14px;
+}
+
+.radioRow label{
+    font-weight:normal;
+    margin-top:0;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.formError{
+    color:#c0392b;
+    font-weight:bold;
+    font-size:14px;
+    min-height:0;
+}
+
+.checkoutSummaryTotal{
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+    color:#20b14b;
+    text-align:center;
+}
+
+/* ==========================
+   Reszponzív
+========================== */
+
+@media(max-width:1100px){
+
+    .bigProducts{
+        grid-template-columns:1fr;
+    }
+
+    .bottomSection{
+        flex-direction:column;
+    }
+
+    .smallProducts{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .builder{
+        width:100%;
+        position:relative;
+        top:0;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .smallProducts{
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+        padding:15px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .cart{
+        width:100%;
+    }
+
+}

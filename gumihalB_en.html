@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webshop – Soft Lures</title>
+
+    <link rel="stylesheet" href="gumihalB.css">
+</head>
+<body>
+
+<!-- ============ FISH TANK BANNER ============ -->
+<header class="hero" id="tank">
+    <div class="light-ray r1"></div>
+    <div class="light-ray r2"></div>
+    <div class="light-ray r3"></div>
+    <div id="bubbleField"></div>
+    <div id="fishField"></div>
+    <div class="kelp" style="left:6%; height:100px; animation-delay:0s;"></div>
+    <div class="kelp" style="left:11%; height:70px; animation-delay:.8s;"></div>
+    <div class="kelp" style="left:88%; height:110px; animation-delay:.3s;"></div>
+    <div class="kelp" style="left:93%; height:75px; animation-delay:1.2s;"></div>
+</header>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="topbar">
+
+    <button class="pageButton1" onclick="window.location.href='fo_oldal.html'">
+        ← Back to Home
+    </button>
+
+    <button class="pageButton" onclick="window.location.href='gumihalB.html'">
+        🇭🇺 Magyar
+    </button>
+
+    <div class="logo">
+        MyShop
+    </div>
+
+    <button class="pageButton" id="authButton" onclick="toggleAuthModal()">
+        Login
+    </button>
+
+    <button class="cartButton" onclick="toggleCart()">
+        🛒 Cart
+        <span class="cartCount">0</span>
+    </button>
+
+</header>
+
+<div class="container">
+
+    <!-- Big Products -->
+
+    <div class="bigProducts">
+
+        <div class="bigCard">
+
+            <div class="bigImage" data-fish="fish-orange"></div>
+
+            <h2 class="bigTitle">Large Lure 1</h2>
+
+            <p class="price">3500 HUF</p>
+
+            <div class="colors">
+                <span class="color red selected" data-label="Red"></span>
+                <span class="color blue" data-label="Blue"></span>
+                <span class="color green" data-label="Green"></span>
+            </div>
+
+            <div class="qty">
+                <button class="qtyMinus">-</button>
+                <span class="qtyValue">1</span>
+                <button class="qtyPlus">+</button>
+            </div>
+
+            <button class="addButton">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="bigCard">
+
+            <div class="bigImage" data-fish="fish-forest"></div>
+
+            <h2 class="bigTitle">Large Lure 2</h2>
+
+            <p class="price">4200 HUF</p>
+
+            <div class="colors">
+                <span class="color red selected" data-label="Red"></span>
+                <span class="color blue" data-label="Blue"></span>
+                <span class="color green" data-label="Green"></span>
+            </div>
+
+            <div class="qty">
+                <button class="qtyMinus">-</button>
+                <span class="qtyValue">1</span>
+                <button class="qtyPlus">+</button>
+            </div>
+
+            <button class="addButton">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="bigCard">
+
+            <div class="bigImage" data-fish="fish-mango"></div>
+
+            <h2 class="bigTitle">Large Lure 3</h2>
+
+            <p class="price">5100 HUF</p>
+
+            <div class="colors">
+                <span class="color red selected" data-label="Red"></span>
+                <span class="color blue" data-label="Blue"></span>
+                <span class="color green" data-label="Green"></span>
+            </div>
+
+            <div class="qty">
+                <button class="qtyMinus">-</button>
+                <span class="qtyValue">1</span>
+                <button class="qtyPlus">+</button>
+            </div>
+
+            <button class="addButton">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Bottom Section -->
+
+    <div class="bottomSection">
+
+        <!-- Small Products -->
+
+        <div class="smallProducts">
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-lime"></div>
+                <h3 class="smallTitle">Small Lure 1</h3>
+                <p class="smallPrice">500 HUF</p>
+                <button class="addButton">Add</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-cola"></div>
+                <h3 class="smallTitle">Small Lure 2</h3>
+                <p class="smallPrice">450 HUF</p>
+                <button class="addButton">Add</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-straw"></div>
+                <h3 class="smallTitle">Small Lure 3</h3>
+                <p class="smallPrice">600 HUF</p>
+                <button class="addButton">Add</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-blueberry"></div>
+                <h3 class="smallTitle">Small Lure 4</h3>
+                <p class="smallPrice">550 HUF</p>
+                <button class="addButton">Add</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-mint"></div>
+                <h3 class="smallTitle">Small Lure 5</h3>
+                <p class="smallPrice">650 HUF</p>
+                <button class="addButton">Add</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-jelly"></div>
+                <h3 class="smallTitle">Small Lure 6</h3>
+                <p class="smallPrice">700 HUF</p>
+                <button class="addButton">Add</button>
+            </div>
+
+        </div>
+
+        <!-- Bundle Builder -->
+
+        <div class="builder">
+
+            <h2>Bundle Builder</h2>
+
+            <div class="builderList">
+                <p class="builderEmpty">No items added yet.</p>
+            </div>
+
+            <div class="builderTotal">
+                Total: 0 HUF
+            </div>
+
+            <div class="limitText">
+                Minimum: 2000 HUF
+            </div>
+
+            <button class="finishButton" disabled>
+                Add Bundle to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Cart -->
+
+<div class="overlay" onclick="toggleCart()"></div>
+
+<div class="cart">
+
+    <h2 class="cartTitle">
+        🛒 Cart
+    </h2>
+
+    <div id="cartItems">
+        <p class="cartEmpty">Your cart is empty.</p>
+    </div>
+
+    <div class="cartTotal">
+        Total: 0 HUF
+    </div>
+
+    <button class="checkout" id="checkoutBtn">
+        Checkout
+    </button>
+
+</div>
+
+<!-- ============ LOGIN / REGISTER MODAL ============ -->
+
+<div class="overlay" id="authOverlay" onclick="toggleAuthModal()"></div>
+
+<div class="authModal" id="authModal">
+
+    <button class="modalClose" onclick="toggleAuthModal()">×</button>
+
+    <div id="authLoggedOut">
+
+        <div class="authTabs">
+            <button class="authTab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+            <button class="authTab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        </div>
+
+        <form id="loginForm" class="authForm">
+            <p class="formError" id="loginError"></p>
+            <label>Username</label>
+            <input type="text" id="loginUsername" required>
+            <label>Password</label>
+            <input type="password" id="loginPassword" required>
+            <button type="submit" class="finishButton">Login</button>
+        </form>
+
+        <form id="registerForm" class="authForm" style="display:none;">
+            <p class="formError" id="registerError"></p>
+            <label>Username</label>
+            <input type="text" id="regUsername" required>
+            <label>Full Name</label>
+            <input type="text" id="regName" required>
+            <label>Email Address</label>
+            <input type="email" id="regEmail" required>
+            <label>Phone Number</label>
+            <input type="tel" id="regPhone" required>
+            <label>Password (min. 6 characters)</label>
+            <input type="password" id="regPassword" required>
+            <button type="submit" class="finishButton">Register</button>
+        </form>
+
+    </div>
+
+    <div id="authLoggedIn" style="display:none;">
+        <h2>Hi, <span id="loggedInName"></span>!</h2>
+        <p id="loggedInEmail" style="color:#666;margin-bottom:20px;"></p>
+        <button class="finishButton" onclick="logoutUser()">Logout</button>
+    </div>
+
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+
+<div class="overlay" id="checkoutOverlay" onclick="toggleCheckoutModal()"></div>
+
+<div class="authModal" id="checkoutModal">
+
+    <button class="modalClose" onclick="toggleCheckoutModal()">×</button>
+
+    <h2>Place Order</h2>
+
+    <form id="checkoutForm" class="authForm">
+
+        <p class="formError" id="checkoutError"></p>
+
+        <label>Full Name</label>
+        <input type="text" id="coName" required>
+
+        <label>Email Address</label>
+        <input type="email" id="coEmail" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="coPhone" required>
+
+        <label>Delivery Method</label>
+        <div class="radioRow">
+            <label><input type="radio" name="deliveryMethod" value="posta" checked> Parcel Locker / Pickup Point</label>
+            <label><input type="radio" name="deliveryMethod" value="hazhoz"> Home Delivery</label>
+        </div>
+
+        <div id="postaFields">
+            <label>Pickup Point Name / Address</label>
+            <input type="text" id="coBoxId" placeholder="e.g. Foxpost Parcel Locker - Main Square 1.">
+        </div>
+
+        <div id="hazhozFields" style="display:none;">
+            <label>Postal / ZIP Code</label>
+            <input type="text" id="coZip">
+            <label>City</label>
+            <input type="text" id="coCity">
+            <label>Street, House Number</label>
+            <input type="text" id="coStreet">
+        </div>
+
+        <label>Payment Method</label>
+        <select id="coPayment">
+            <option value="utanvet">Cash on Delivery</option>
+            <option value="atutalas">Bank Transfer</option>
+            <option value="bankkartya">Credit / Debit Card (Online)</option>
+        </select>
+
+        <div class="checkoutSummaryTotal" id="checkoutTotalText"></div>
+
+        <button type="submit" class="finishButton">Submit Order</button>
+
+    </form>
+
+</div>
+
+<script src="gumihalB.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webshop</title>
+
+    <link rel="stylesheet" href="gumihalB.css">
+</head>
+<body>
+
+<!-- ============ HAL-TARTÁLY BANNER ============ -->
+<header class="hero" id="tank">
+    <div class="light-ray r1"></div>
+    <div class="light-ray r2"></div>
+    <div class="light-ray r3"></div>
+    <div id="bubbleField"></div>
+    <div id="fishField"></div>
+    <div class="kelp" style="left:6%; height:100px; animation-delay:0s;"></div>
+    <div class="kelp" style="left:11%; height:70px; animation-delay:.8s;"></div>
+    <div class="kelp" style="left:88%; height:110px; animation-delay:.3s;"></div>
+    <div class="kelp" style="left:93%; height:75px; animation-delay:1.2s;"></div>
+</header>
+
+<!-- ============ NAVIGÁCIÓ ============ -->
+<header class="topbar">
+
+    <button class="pageButton1" onclick="window.location.href='fo_oldal.html'">
+        ← vissza a főoldalra
+    </button>
+
+    <button class="pageButton" onclick="window.location.href='gumihalB_en.html'">
+        🇬🇧 English
+    </button>
+
+    <div class="logo">
+        MyShop
+    </div>
+
+    <button class="pageButton" id="authButton" onclick="toggleAuthModal()">
+        Bejelentkezés
+    </button>
+
+    <button class="cartButton" onclick="toggleCart()">
+        🛒 Kosár
+        <span class="cartCount">0</span>
+    </button>
+
+</header>
+
+<div class="container">
+
+    <!-- Nagy termékek -->
+
+    <div class="bigProducts">
+
+        <div class="bigCard">
+
+            <div class="bigImage" data-fish="fish-orange"></div>
+
+            <h2 class="bigTitle">Nagy termék 1</h2>
+
+            <p class="price">3500 Ft</p>
+
+            <div class="colors">
+                <span class="color red selected" data-label="Piros"></span>
+                <span class="color blue" data-label="Kék"></span>
+                <span class="color green" data-label="Zöld"></span>
+            </div>
+
+            <div class="qty">
+                <button class="qtyMinus">-</button>
+                <span class="qtyValue">1</span>
+                <button class="qtyPlus">+</button>
+            </div>
+
+            <button class="addButton">
+                Kosárba
+            </button>
+
+        </div>
+
+        <div class="bigCard">
+
+            <div class="bigImage" data-fish="fish-forest"></div>
+
+            <h2 class="bigTitle">Nagy termék 2</h2>
+
+            <p class="price">4200 Ft</p>
+
+            <div class="colors">
+                <span class="color red selected" data-label="Piros"></span>
+                <span class="color blue" data-label="Kék"></span>
+                <span class="color green" data-label="Zöld"></span>
+            </div>
+
+            <div class="qty">
+                <button class="qtyMinus">-</button>
+                <span class="qtyValue">1</span>
+                <button class="qtyPlus">+</button>
+            </div>
+
+            <button class="addButton">
+                Kosárba
+            </button>
+
+        </div>
+
+        <div class="bigCard">
+
+            <div class="bigImage" data-fish="fish-mango"></div>
+
+            <h2 class="bigTitle">Nagy termék 3</h2>
+
+            <p class="price">5100 Ft</p>
+
+            <div class="colors">
+                <span class="color red selected" data-label="Piros"></span>
+                <span class="color blue" data-label="Kék"></span>
+                <span class="color green" data-label="Zöld"></span>
+            </div>
+
+            <div class="qty">
+                <button class="qtyMinus">-</button>
+                <span class="qtyValue">1</span>
+                <button class="qtyPlus">+</button>
+            </div>
+
+            <button class="addButton">
+                Kosárba
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Alsó rész -->
+
+    <div class="bottomSection">
+
+        <!-- Kis termékek -->
+
+        <div class="smallProducts">
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-lime"></div>
+                <h3 class="smallTitle">Kis termék 1</h3>
+                <p class="smallPrice">500 Ft</p>
+                <button class="addButton">Hozzáadás</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-cola"></div>
+                <h3 class="smallTitle">Kis termék 2</h3>
+                <p class="smallPrice">450 Ft</p>
+                <button class="addButton">Hozzáadás</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-straw"></div>
+                <h3 class="smallTitle">Kis termék 3</h3>
+                <p class="smallPrice">600 Ft</p>
+                <button class="addButton">Hozzáadás</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-blueberry"></div>
+                <h3 class="smallTitle">Kis termék 4</h3>
+                <p class="smallPrice">550 Ft</p>
+                <button class="addButton">Hozzáadás</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-mint"></div>
+                <h3 class="smallTitle">Kis termék 5</h3>
+                <p class="smallPrice">650 Ft</p>
+                <button class="addButton">Hozzáadás</button>
+            </div>
+
+            <div class="smallCard">
+                <div class="smallImage" data-fish="fish-jelly"></div>
+                <h3 class="smallTitle">Kis termék 6</h3>
+                <p class="smallPrice">700 Ft</p>
+                <button class="addButton">Hozzáadás</button>
+            </div>
+
+        </div>
+
+        <!-- Csomag összeállító -->
+
+        <div class="builder">
+
+            <h2>Csomag összeállító</h2>
+
+            <div class="builderList">
+                <p class="builderEmpty">Még nincs termék.</p>
+            </div>
+
+            <div class="builderTotal">
+                Összesen: 0 Ft
+            </div>
+
+            <div class="limitText">
+                Minimum: 2000 Ft
+            </div>
+
+            <button class="finishButton" disabled>
+                Csomag kosárba
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Kosár -->
+
+<div class="overlay" onclick="toggleCart()"></div>
+
+<div class="cart">
+
+    <h2 class="cartTitle">
+        🛒 Kosár
+    </h2>
+
+    <div id="cartItems">
+        <p class="cartEmpty">A kosár üres.</p>
+    </div>
+
+    <div class="cartTotal">
+        Összesen: 0 Ft
+    </div>
+
+    <button class="checkout" id="checkoutBtn">
+        Rendelés
+    </button>
+
+</div>
+
+<!-- ============ BEJELENTKEZÉS / REGISZTRÁCIÓ ABLAK ============ -->
+
+<div class="overlay" id="authOverlay" onclick="toggleAuthModal()"></div>
+
+<div class="authModal" id="authModal">
+
+    <button class="modalClose" onclick="toggleAuthModal()">×</button>
+
+    <div id="authLoggedOut">
+
+        <div class="authTabs">
+            <button class="authTab active" id="tabLogin" onclick="switchAuthTab('login')">Bejelentkezés</button>
+            <button class="authTab" id="tabRegister" onclick="switchAuthTab('register')">Regisztráció</button>
+        </div>
+
+        <form id="loginForm" class="authForm">
+            <p class="formError" id="loginError"></p>
+            <label>Felhasználónév</label>
+            <input type="text" id="loginUsername" required>
+            <label>Jelszó</label>
+            <input type="password" id="loginPassword" required>
+            <button type="submit" class="finishButton">Bejelentkezés</button>
+        </form>
+
+        <form id="registerForm" class="authForm" style="display:none;">
+            <p class="formError" id="registerError"></p>
+            <label>Felhasználónév</label>
+            <input type="text" id="regUsername" required>
+            <label>Teljes név</label>
+            <input type="text" id="regName" required>
+            <label>Email cím</label>
+            <input type="email" id="regEmail" required>
+            <label>Telefonszám</label>
+            <input type="tel" id="regPhone" required>
+            <label>Jelszó (min. 6 karakter)</label>
+            <input type="password" id="regPassword" required>
+            <button type="submit" class="finishButton">Regisztráció</button>
+        </form>
+
+    </div>
+
+    <div id="authLoggedIn" style="display:none;">
+        <h2>Szia, <span id="loggedInName"></span>!</h2>
+        <p id="loggedInEmail" style="color:#666;margin-bottom:20px;"></p>
+        <button class="finishButton" onclick="logoutUser()">Kijelentkezés</button>
+    </div>
+
+</div>
+
+<!-- ============ RENDELÉS LEADÁSA ABLAK ============ -->
+
+<div class="overlay" id="checkoutOverlay" onclick="toggleCheckoutModal()"></div>
+
+<div class="authModal" id="checkoutModal">
+
+    <button class="modalClose" onclick="toggleCheckoutModal()">×</button>
+
+    <h2>Rendelés leadása</h2>
+
+    <form id="checkoutForm" class="authForm">
+
+        <p class="formError" id="checkoutError"></p>
+
+        <label>Teljes név</label>
+        <input type="text" id="coName" required>
+
+        <label>Email cím</label>
+        <input type="email" id="coEmail" required>
+
+        <label>Telefonszám</label>
+        <input type="tel" id="coPhone" required>
+
+        <label>Szállítási mód</label>
+        <div class="radioRow">
+            <label><input type="radio" name="deliveryMethod" value="posta" checked> Postai csomagpont</label>
+            <label><input type="radio" name="deliveryMethod" value="hazhoz"> Házhoz szállítás</label>
+        </div>
+
+        <div id="postaFields">
+            <label>Csomagpont neve / címe</label>
+            <input type="text" id="coBoxId" placeholder="pl. Foxpost csomagautomata - Érd, Fő tér 1.">
+        </div>
+
+        <div id="hazhozFields" style="display:none;">
+            <label>Irányítószám</label>
+            <input type="text" id="coZip">
+            <label>Város</label>
+            <input type="text" id="coCity">
+            <label>Utca, házszám</label>
+            <input type="text" id="coStreet">
+        </div>
+
+        <label>Fizetés módja</label>
+        <select id="coPayment">
+            <option value="utanvet">Utánvét (fizetés átvételkor)</option>
+            <option value="atutalas">Előre utalás</option>
+            <option value="bankkartya">Bankkártya (online)</option>
+        </select>
+
+        <div class="checkoutSummaryTotal" id="checkoutTotalText"></div>
+
+        <button type="submit" class="finishButton">Megrendelés elküldése</button>
+
+    </form>
+
+</div>
+
+<script src="gumihalB.js"></script>
+
+</body>
+</html>
