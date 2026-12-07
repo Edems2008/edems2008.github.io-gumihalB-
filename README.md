@@ -1,1 +1,1 @@
-# https://edems2008.github.io/gumihalB/
+# edems2008.github.io/gumihalB/
